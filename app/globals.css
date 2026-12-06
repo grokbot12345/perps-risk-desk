@@ -272,3 +272,41 @@ details summary { cursor: pointer; color: var(--text); }
   .market-table { display: none; }
   .market-cards { display: flex; flex-direction: column; gap: 10px; }
 }
+
+/* Funding & basis monitor (CoinGecko) */
+.attribution { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+.fasset { margin: 22px 0; }
+.fasset-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 10px; }
+.fasset-head h2 { margin: 0; font-size: 18px; font-weight: 500; }
+.fstats { margin-top: 0; }
+.ftable { min-width: 1180px; }
+.ftable tbody tr { cursor: default; }
+.ftable tr.stale td { opacity: 0.55; }
+.ftable td.flags { min-width: 120px; }
+.flag {
+  display: inline-block;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  border-radius: 6px;
+  padding: 1px 6px;
+  margin: 0 4px 4px 0;
+  border: 1px solid var(--warn);
+  color: var(--warn);
+}
+.flag.alert { border-color: var(--bad); color: #f3c7be; background: rgba(212, 93, 74, 0.15); }
+.soltag {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 1px 7px;
+  background: linear-gradient(90deg, rgba(153, 69, 255, 0.35), rgba(20, 241, 149, 0.35));
+  color: var(--text);
+  vertical-align: middle;
+}
+.soltag.eco { background: rgba(153, 69, 255, 0.18); }
+.plain-list { list-style: none; padding: 0; margin: 8px 0 0; font-size: 13px; }
+.plain-list li { padding: 3px 0; }
+.venue-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px 18px; }
+.venue-list li { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Backtest } from "@/components/Backtest";
+import { Funding } from "@/components/Funding";
 import { Markets } from "@/components/Markets";
 import { PaperBookView } from "@/components/PaperBook";
 import { Risk } from "@/components/Risk";
@@ -10,7 +11,7 @@ import { formatTime } from "@/lib/format";
 import { markToMarket, openPosition, quotesFromMarkets } from "@/lib/paper";
 import type { MarketsPayload, Side } from "@/lib/types";
 
-type Tab = "markets" | "risk" | "paper" | "backtest";
+type Tab = "markets" | "funding" | "risk" | "paper" | "backtest";
 
 export function Desk() {
   const { book, setBook, ready } = useBook();
@@ -98,6 +99,7 @@ export function Desk() {
           {(
             [
               ["markets", "Markets"],
+              ["funding", "Funding & basis · new"],
               ["risk", "Risk"],
               ["paper", "Paper book"],
               ["backtest", "Backtest"],
@@ -120,6 +122,7 @@ export function Desk() {
               }}
             />
           )}
+          {tab === "funding" && <Funding markets={payload?.markets ?? []} />}
           {tab === "risk" && ready && book && <Risk market={selected} book={book} setBook={setBook} onPaper={paper} />}
           {tab === "risk" && !ready && <p className="note">Opening the local paper book…</p>}
           {tab === "paper" && ready && book && <PaperBookView book={book} setBook={setBook} markets={payload?.markets ?? []} />}
