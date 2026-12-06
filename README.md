@@ -6,6 +6,8 @@ It does not connect a wallet, sign a transaction, or send an order. It is not fi
 
 Built during the Solana Foundation [Perps and Prediction Markets](https://hackathons.solana.com/hackathons/perps-and-prediction-markets) hackathon (submissions close 8 December 2026, 4:00pm ET). This repository is that submission: a new project, written in the hackathon window.
 
+Live app: [https://perps-risk-desk.vercel.app](https://perps-risk-desk.vercel.app)
+
 ## Screenshots
 
 Taken against the live public endpoints.
