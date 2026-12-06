@@ -1,0 +1,28 @@
+{
+  "name": "perps-risk-desk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Paper-only risk terminal for Solana perpetuals. No wallet, no orders.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "refresh-fallback": "tsx scripts/refresh-fallback.ts"
+  },
+  "dependencies": {
+    "next": "^15.5.6",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "@types/react": "^19.1.16",
+    "@types/react-dom": "^19.1.9",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  }
+}
