@@ -186,7 +186,9 @@ function AssetBlock({ summary, dex }: { summary: AssetSummary; dex: FundingPaylo
                 <td>{fundingText(row)}</td>
                 <td className="num">
                   {pct(row.fundingAprPct, 2)}
-                  <span className="sub">±{row.aprStepPct?.toFixed(2) ?? "—"}% per print step</span>
+                  <span className="sub">
+                    {row.fundingPrecision === "full" ? "from the unrounded rate" : `±${row.aprStepPct?.toFixed(2) ?? "—"}%/yr per 0.001% step`}
+                  </span>
                 </td>
                 <td className="num">{formatUsd(row.openInterestUsd)}</td>
                 <td className="num">
