@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { EquityChart } from "@/components/Chart";
 import { describeParams, runBacktest } from "@/lib/backtest";
 import { formatNumber, formatPctFromFraction, formatTime } from "@/lib/format";
@@ -16,6 +16,15 @@ export function Backtest() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [history, setHistory] = useState<HistoryPayload | null>(null);
+
+  // Run the default backtest once when the tab opens, so the verdict shows without a click.
+  const autoRan = useRef(false);
+  useEffect(() => {
+    if (autoRan.current) return;
+    autoRan.current = true;
+    void run();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   async function run() {
     setLoading(true);

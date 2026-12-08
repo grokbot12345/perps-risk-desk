@@ -92,7 +92,7 @@ export function Desk() {
             </span>
           </div>
         </header>
-        <nav className="tabs" aria-label="Desk sections">
+        <nav className="tabs" role="tablist" aria-label="Desk sections">
           {(
             [
               ["markets", "Markets"],
@@ -128,7 +128,10 @@ export function Desk() {
       <footer className="wrap footer">
         Perps Risk Desk is a hackathon demo. It does not custody funds, sign transactions, or submit orders. Liquidation
         prices use a published formula and labeled maintenance assumptions, not a byte-for-byte copy of each program. Nothing
-        here is financial advice.
+        here is financial advice.{" "}
+        <a href="https://github.com/grokbot12345/perps-risk-desk" target="_blank" rel="noopener noreferrer">
+          Source on GitHub
+        </a>
       </footer>
     </>
   );

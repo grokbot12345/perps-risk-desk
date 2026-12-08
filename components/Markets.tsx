@@ -147,7 +147,8 @@ export function Markets({
           Jupiter: <span className="mono">perps-api.jup.ag/v1/market-stats</span>, <span className="mono">pool-info</span>,{" "}
           <span className="mono">jlp-info</span>, and the spot reference from <span className="mono">lite-api.jup.ag/price/v3</span>.
           Velocity: <span className="mono">data.velocity.exchange/stats/markets</span>. Basis is mark minus reference, in
-          basis points. A positive basis means the perp is rich to the reference.
+          basis points. A positive basis means the perp is rich to the reference. Jupiter basis uses Jupiter&apos;s spot price API, which can lag the perp, so it can swing by tens of basis points
+          (about 70 bps has been seen).
         </p>
       </details>
     </div>
