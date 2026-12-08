@@ -30,8 +30,8 @@ export function EquityChart({ points }: { points: { ts: number; equity: number }
   const down = last < ys[0]!;
   return (
     <svg className="chart" viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Equity curve">
-      <line x1={pad} x2={width - pad} y1={baselineY} y2={baselineY} stroke="#3a3d3f" strokeDasharray="4 4" />
-      <polyline fill="none" stroke={down ? "#e07a5f" : "#d7e36a"} strokeWidth="2" points={line} />
+      <line x1={pad} x2={width - pad} y1={baselineY} y2={baselineY} stroke="#3a3a4d" strokeDasharray="4 4" />
+      <polyline fill="none" stroke={down ? "#ff8f78" : "#14f195"} strokeWidth="2" points={line} />
     </svg>
   );
 }
