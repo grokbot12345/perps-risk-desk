@@ -73,13 +73,11 @@ export function Desk() {
       <div className="wrap">
         <header className="top">
           <div className="brand">
-            <p className="word">
-              PERPS <span>RISK DESK</span>
-            </p>
-            <p className="lede">
-              A paper terminal for Solana perps. It prices funding, basis, liquidation, and a holdout backtest, then refuses
-              to call any of that an edge. No wallet. No orders. Not financial advice.
-            </p>
+            <h1 className="word">
+              Perps <span>Risk Desk</span>
+            </h1>
+            <p className="lede">Check how risky a Solana perp trade is before you make it — paper money only.</p>
+            <p className="steps">1. Pick a market → 2. Check liquidation and risk → 3. Paper it.</p>
           </div>
           <div className="pills">
             <span className="pill">

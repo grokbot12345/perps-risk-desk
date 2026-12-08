@@ -5,6 +5,26 @@ import { floorToStep, formatApr, formatBps, formatPctFromFraction, formatPx, for
 import { previewOrder, updateRules, type PaperBook } from "@/lib/paper";
 import type { DeskMarket, Side } from "@/lib/types";
 
+/**
+ * Size that fits the book's per-trade risk rule at the live mark. This is the
+ * same calculation the "Size to the risk rule" button always used: previewOrder's
+ * maxBase, 2% of headroom, floored to the market's size step.
+ */
+function sizeToRiskRule(book: PaperBook, market: DeskMarket, side: Side, leverage: number): number {
+  const entryPrice = roundPrice(market.mark);
+  const { maxBase } = previewOrder({
+    book,
+    market,
+    side,
+    baseSize: 1,
+    leverage,
+    entryPrice,
+    markPrice: market.mark,
+  });
+  const step = market.base === "BTC" ? 0.0001 : market.base === "ETH" ? 0.001 : 0.01;
+  return floorToStep(maxBase * 0.98, step);
+}
+
 export function Risk({
   market,
   book,
@@ -26,8 +46,9 @@ export function Risk({
     if (!market) return;
     setEntryDirty(false);
     setEntry(roundPrice(market.mark));
-    setLeverage((current) => Math.min(current, market.maxLeverage));
-    setSize(market.base === "BTC" ? 0.01 : market.base === "ETH" ? 0.1 : 1);
+    const nextLeverage = Math.min(leverage, market.maxLeverage);
+    setLeverage(nextLeverage);
+    setSize(sizeToRiskRule(book, market, side, nextLeverage));
   }, [market?.id]);
 
   useEffect(() => {
@@ -124,10 +145,7 @@ export function Risk({
           <button
             type="button"
             className="btn ghost"
-            onClick={() => {
-              const step = market.base === "BTC" ? 0.0001 : market.base === "ETH" ? 0.001 : 0.01;
-              setSize(floorToStep(preview.maxBase * 0.98, step));
-            }}
+            onClick={() => setSize(sizeToRiskRule(book, market, side, leverage))}
           >
             Size to the risk rule
           </button>
@@ -216,7 +234,7 @@ export function Risk({
 
         {preview.blocks.length > 0 && (
           <div className="callout block" data-testid="blocks">
-            <strong>Not papered.</strong>
+            <strong>Blocked by your risk rule.</strong>
             <ul>
               {preview.blocks.map((block) => (
                 <li key={block}>{block}</li>

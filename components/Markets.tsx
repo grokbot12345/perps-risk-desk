@@ -40,11 +40,7 @@ export function Markets({
   if (!payload) return <p className="note">Loading public Solana perps data…</p>;
   return (
     <div>
-      <p className="note">
-        Public reads only. Jupiter Perps borrow is not zero-sum funding: both sides pay the pool. Velocity, the Drift v2
-        fork, publishes mark, oracle, and a signed funding rate. Drift&apos;s old host data.api.drift.trade does not resolve,
-        and the original Drift program is paused, so it is not shown as a live book.
-      </p>
+      <p className="note tap-hint">Tap a market to size it on the Risk tab.</p>
       {payload.errors.length > 0 && (
         <div className="errors">
           {payload.errors.map((error) => (
@@ -57,12 +53,13 @@ export function Markets({
           <button
             key={market.id}
             type="button"
-            className="mcard"
+            className={`mcard${market.id === selectedId ? " selected" : ""}`}
             onClick={() => onSelect(market.id)}
           >
             <header>
-              <strong className="mono">{market.symbol}</strong>
+              <strong>{market.symbol}</strong>
               <span className={`venue ${market.venue === "jupiter-perps" ? "jupiter" : "velocity"}`}>{market.venueLabel}</span>
+              <span className="chev" aria-hidden="true">›</span>
             </header>
             <div className="mgrid">
               <div>
@@ -97,6 +94,7 @@ export function Markets({
               <th>Funding</th>
               <th>Open interest</th>
               <th>24h volume</th>
+              <th aria-hidden="true"></th>
             </tr>
           </thead>
           <tbody>
@@ -112,8 +110,8 @@ export function Markets({
                     {market.venueLabel}
                   </span>
                 </td>
-                <td className="mono">
-                  {market.symbol}
+                <td>
+                  <strong>{market.symbol}</strong>
                   <span className="sub">max {market.maxLeverage}x on this desk</span>
                 </td>
                 <td className="num">{formatPx(market.mark)}</td>
@@ -128,6 +126,7 @@ export function Markets({
                   <span className="sub">S {formatUsd(market.oiShortUsd)}</span>
                 </td>
                 <td className="num">{formatUsd(market.volume24hUsd, 0)}</td>
+                <td className="chev" aria-hidden="true">›</td>
               </tr>
             ))}
           </tbody>
@@ -136,10 +135,19 @@ export function Markets({
       <details>
         <summary>Where the numbers come from</summary>
         <p>
+          Public reads only. Jupiter Perps borrow is not zero-sum funding: both sides pay the pool. Velocity, the Drift v2
+          fork, publishes mark, oracle, and a signed funding rate. Drift&apos;s old host data.api.drift.trade does not resolve,
+          and the original Drift program is paused, so it is not shown as a live book.
+        </p>
+        <p>
+          This desk prices funding, basis, liquidation, and a holdout backtest, then refuses to call any of that an edge.
+          No wallet. No orders. Not financial advice.
+        </p>
+        <p>
           Jupiter: <span className="mono">perps-api.jup.ag/v1/market-stats</span>, <span className="mono">pool-info</span>,{" "}
           <span className="mono">jlp-info</span>, and the spot reference from <span className="mono">lite-api.jup.ag/price/v3</span>.
           Velocity: <span className="mono">data.velocity.exchange/stats/markets</span>. Basis is mark minus reference, in
-          basis points. A positive basis means the perp is rich to the reference. Click a row to size it on the risk tab.
+          basis points. A positive basis means the perp is rich to the reference.
         </p>
       </details>
     </div>
