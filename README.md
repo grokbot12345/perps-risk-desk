@@ -8,6 +8,8 @@ Built during the Solana Foundation [Perps and Prediction Markets](https://hackat
 
 Live app: [https://perps-risk-desk.vercel.app](https://perps-risk-desk.vercel.app)
 
+> **What's new for judges (Dec 8):** open the live app, tap any market, and the **Risk** tab sizes it under the 1% risk rule. Push the size up and the desk blocks the trade ("Blocked by your risk rule"). Then run the **Backtest** tab: it scores the strategy only on a held-out window after fees and slippage, and honestly reports **Not proven** when the pre-registered gates fail. A cleaner first screen and system-font redesign also shipped today.
+
 ## Screenshots
 
 Taken against the live public endpoints.
