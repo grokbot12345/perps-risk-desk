@@ -211,7 +211,7 @@ The app is a standard Next.js project. No secrets, no database.
 3. Optional: add `COINGECKO_API_KEY` (and `COINGECKO_API_PLAN` if it is a demo key) as an environment variable. Leave it empty to use the public APIs. Deploy.
 4. Put the `https://….vercel.app` URL in the submission as the live demo.
 
-**Origin.** This project was created as a private Origin draft. Publishing it (a name you choose) and connecting that repo to Vercel is the same deploy: the build does not need credentials at runtime. Do not add an RPC key unless you want one; the public endpoints above are enough.
+The build does not need credentials at runtime. Do not add an RPC key unless you want one; the public endpoints above are enough.
 
 ## Tests
 
@@ -254,7 +254,7 @@ Read this while recording. Keep the browser on the desk. Do not connect a wallet
 - Include at least one of: this GitHub repo (public), the Vercel demo, or a video. A pitch video is 3 minutes. A technical video can run to 5. The script above is the pitch.
 - One submission per team. Invite teammates from the form if you have them.
 - Say that the whole project was built during the hackathon. It does not extend an older product.
-- Open-source pieces: Next.js, React. Say so if the form asks. There is no separate AI-code ban on this hackathon's published rules. Solana Playground's own blurb on the page mentions an AI assistant. A different event, the Solana Mobile hackathon, did ban AI-written code. That rule is not on this page. If a judge asks, the risk math is covered by tests and the data sources are the ones above.
+- Open-source pieces: Next.js, React. Say so if the form asks. If a judge asks, the risk math is covered by tests and the data sources are the ones above.
 - This project does **not** enter the pm-AMM bounty. That bounty wants the pm-AMM as the core of a product and scores real on-chain volume. Bolting it on would be the mock the bounty tells you not to submit.
 - Main-track judging, from the hackathon page: could this be a real product people use? They look for a real user and problem, a working end-to-end demo, a reason it belongs on Solana, and quality of execution. Suggested submission blurb:
 
