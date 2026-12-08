@@ -1,20 +1,20 @@
 # Perps Risk Desk
 
-Paper-only risk terminal for Solana perpetuals. It shows live funding, basis, and open interest, sizes a position against explicit risk rules, simulates fills with fees, slippage, and funding, and scores a simple strategy on a holdout window. The backtest verdict is **Not proven** unless every pre-registered gate passes.
+**For people who trade Solana perps on Jupiter or Drift/Velocity: see your liquidation price, funding cost and whether the trade breaks your risk rules, in paper money, before you open it.**
+
+**Live demo: [https://perps-risk-desk.vercel.app](https://perps-risk-desk.vercel.app)**
+
+![Perps Risk Desk markets](docs/screenshots/01-markets-desktop.png)
 
 It does not connect a wallet, sign a transaction, or send an order. It is not financial advice.
 
 Built during the Solana Foundation [Perps and Prediction Markets](https://hackathons.solana.com/hackathons/perps-and-prediction-markets) hackathon (submissions close 8 December 2026, 4:00pm ET). This repository is that submission: a new project, written in the hackathon window.
 
-Live app: [https://perps-risk-desk.vercel.app](https://perps-risk-desk.vercel.app)
+> **What's new for judges (Dec 8):** the desk was recolored with a Solana-inspired palette (purple `#9945FF` to green `#14F195` on a dark background; not an official Solana product). Open the live app, tap any market, and the **Risk** tab sizes it under the 1% risk rule. Push the size up and the desk blocks the trade ("Blocked by your risk rule"). The **Backtest** tab now runs automatically when you open it: it scores the strategy only on a held-out window after fees and slippage, and honestly reports **Not proven** when the pre-registered gates fail. A cleaner first screen also shipped today, and links to the app now show a preview image.
 
-> **What's new for judges (Dec 8):** open the live app, tap any market, and the **Risk** tab sizes it under the 1% risk rule. Push the size up and the desk blocks the trade ("Blocked by your risk rule"). Then run the **Backtest** tab: it scores the strategy only on a held-out window after fees and slippage, and honestly reports **Not proven** when the pre-registered gates fail. A cleaner first screen and system-font redesign also shipped today.
+## More screenshots
 
-## Screenshots
-
-Taken against the live public endpoints.
-
-![Markets](docs/screenshots/01-markets-desktop.png)
+Taken against the live app and the live public endpoints.
 
 ![Risk rule blocking an oversized trade](docs/screenshots/02-risk-blocked.png)
 
@@ -26,12 +26,43 @@ Taken against the live public endpoints.
 
 ![Markets on a phone](docs/screenshots/06-markets-mobile.png)
 
+![Risk tab on a phone](docs/screenshots/07-risk-mobile.png)
+
 ## What it does
 
 1. **Markets.** Live public prints for Jupiter Perps (SOL, ETH, BTC) and Velocity, the Drift v2 fork (SOL, BTC, ETH, and the other active perps the stats endpoint returns).
 2. **Risk.** For a size, leverage, and entry: liquidation price, distance to liquidation, funding per day, and the fraction of paper equity the trade posts. The paper button stays off when the trade breaks the risk-per-trade rule, the daily loss stop, or the drawdown halt.
 3. **Paper book.** Simulated opens and closes. Fills pay the published taker or open fee and a slippage estimate. Funding accrues from the live rate. Equity curve and drawdown update in the browser. State stays in `localStorage`.
 4. **Honest backtest.** A funding-and-trend rule on Velocity's public hourly archive. Parameters are chosen only on the period before the last 14 days. Sharpe, t-stat, max drawdown, and trade count are reported on the holdout, after costs. The headline defaults to **Not proven**.
+
+## How to run it
+
+Needs Node.js 20 or newer. No environment variables, no secrets, no database.
+
+```bash
+npm install
+npm test                  # unit tests for the risk math, paper fills and backtest gates
+npm run dev               # open http://localhost:3000
+```
+
+Production build:
+
+```bash
+npm run build && npm start
+npm run refresh-fallback  # optional: re-fetch the public snapshots in data/fallback
+```
+
+To host it, import this GitHub repo into [Vercel](https://vercel.com/new) with the Next.js preset and deploy. It is a standard Next.js app.
+
+## The Solana story
+
+This app reads the venues' **public HTTP APIs**. It does not read the Solana chain directly, and it never signs or sends a transaction. The venues it reads are Solana programs:
+
+- **Velocity** (the Drift v2 fork) runs on the program [`vELoC1audYbSYVRXn1vPaV8Axoa9oU6BYmNGZZBDZ1P`](https://solscan.io/account/vELoC1audYbSYVRXn1vPaV8Axoa9oU6BYmNGZZBDZ1P).
+- A sample SOL-PERP fill on that program, taken from Velocity's public trades feed: [Solscan transaction](https://solscan.io/tx/epJHkVy1BAAa6QiPXLjJzztJ4ApibaMGBHW42ygANADf7LjGPDB7bPyZsSGY6YDJg9WhHof1EA63cZqN9ZvktBG). Its logs show `Instruction: FillPerpOrder` on the Velocity program, and it succeeded (checked with `getTransaction` on Solana mainnet).
+- **Jupiter Perps** is a Solana program too. Its market data reaches this desk through Jupiter's public perps API.
+
+So the numbers the desk shows (mark, funding, open interest, fills) come from trades that settle on Solana, but the desk itself is a read-only web app.
 
 ## How it uses Solana perps data
 
@@ -119,34 +150,6 @@ A pass is labeled **Gates passed on this sample**, with the sentence that one wi
 
 Public funding history on the Velocity route used here is about 31 days. That is long enough to run the gates and too short to prove a strategy. The UI says that.
 
-## How to run
-
-```bash
-npm install
-npm test
-npm run dev
-```
-
-Open `http://localhost:3000`. No environment variables.
-
-```bash
-npm run build && npm start
-npm run refresh-fallback   # re-fetch public snapshots into data/fallback
-```
-
-## Deploy
-
-The app is a standard Next.js project. No secrets, no database.
-
-**Vercel**
-
-1. Push the repository to GitHub (the hackathon form accepts a GitHub link).
-2. Import the repo at [vercel.com/new](https://vercel.com/new). Framework preset: Next.js.
-3. Leave environment variables empty. Deploy.
-4. Put the `https://….vercel.app` URL in the submission as the live demo.
-
-**Origin.** This project was created as a private Origin draft. Publishing it (a name you choose) and connecting that repo to Vercel is the same deploy: the build does not need credentials at runtime. Do not add an RPC key unless you want one; the public endpoints above are enough.
-
 ## Tests
 
 `npm test` runs Vitest on:
@@ -179,17 +182,13 @@ Read this while recording. Keep the browser on the desk. Do not connect a wallet
 - **2:05** Open Honest backtest, run SOL-PERP. "Parameters were chosen on the earlier window only. The last 14 days are the test. Fees and slippage are in the result. Sharpe, t-stat, max drawdown, trade count. The verdict says not proven unless every gate on this list is a pass. A pass would still be one short sample, not permission to trade it."
 - **2:40** "The math is unit-tested. The sources are listed in the README. This is a risk desk, not a signal service."
 
-## Submission notes
+## Hackathon
 
-- Register at [hackathons.solana.com](https://hackathons.solana.com/hackathons/perps-and-prediction-markets), then Submit Project before **Tuesday 8 December 2026, 4:00pm ET**.
-- Include at least one of: this GitHub repo (public), the Vercel demo, or a video. A pitch video is 3 minutes. A technical video can run to 5. The script above is the pitch.
-- One submission per team. Invite teammates from the form if you have them.
-- Say that the whole project was built during the hackathon. It does not extend an older product.
-- Open-source pieces: Next.js, React. Say so if the form asks. There is no separate AI-code ban on this hackathon's published rules. Solana Playground's own blurb on the page mentions an AI assistant. A different event, the Solana Mobile hackathon, did ban AI-written code. That rule is not on this page. If a judge asks, the risk math is covered by tests and the data sources are the ones above.
-- This project does **not** enter the pm-AMM bounty. That bounty wants the pm-AMM as the core of a product and scores real on-chain volume. Bolting it on would be the mock the bounty tells you not to submit.
-- Main-track judging, from the hackathon page: could this be a real product people use? They look for a real user and problem, a working end-to-end demo, a reason it belongs on Solana, and quality of execution. Suggested submission blurb:
+Built for the Solana Foundation [Perps and Prediction Markets](https://hackathons.solana.com/hackathons/perps-and-prediction-markets) hackathon. Submissions close Tuesday 8 December 2026, 4:00pm ET (3:00pm CT). The whole project was written during the hackathon window. It uses Next.js and React.
 
-> Perps Risk Desk is a paper terminal for people who already trade Solana perps and do not have a honest pre-trade check. It reads public Jupiter Perps and Velocity (Drift v2 fork) data: funding or borrow, mark versus oracle or spot reference, and open interest. It blocks paper trades that break a risk-per-trade cap, a daily loss stop, or a drawdown halt, and it simulates fees, slippage, and funding. The backtest is walk-forward, costs included, and the verdict stays "not proven" unless pre-registered gates pass. No wallet, no orders, not advice. Built entirely during this hackathon.
+Suggested blurb:
+
+> Perps Risk Desk is for people who trade Solana perps on Jupiter or Drift/Velocity and want a pre-trade check. It shows the liquidation price, the funding cost, and whether the trade breaks your risk rules, in paper money, before you open it. It reads public Jupiter Perps and Velocity data (funding or borrow, mark versus oracle or spot reference, open interest), blocks paper trades that break a risk-per-trade cap, a daily loss stop, or a drawdown halt, and simulates fees, slippage, and funding. The backtest is walk-forward, costs included, and the verdict stays "not proven" unless pre-registered gates pass. No wallet, no orders, not advice. Live demo: https://perps-risk-desk.vercel.app
 
 ## License
 
