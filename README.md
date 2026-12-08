@@ -190,6 +190,10 @@ Suggested blurb:
 
 > Perps Risk Desk is for people who trade Solana perps on Jupiter or Drift/Velocity and want a pre-trade check. It shows the liquidation price, the funding cost, and whether the trade breaks your risk rules, in paper money, before you open it. It reads public Jupiter Perps and Velocity data (funding or borrow, mark versus oracle or spot reference, open interest), blocks paper trades that break a risk-per-trade cap, a daily loss stop, or a drawdown halt, and simulates fees, slippage, and funding. The backtest is walk-forward, costs included, and the verdict stays "not proven" unless pre-registered gates pass. No wallet, no orders, not advice. Live demo: https://perps-risk-desk.vercel.app
 
+## Builder
+
+Built by [@atx4ever1](https://x.com/atx4ever1) on X.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
